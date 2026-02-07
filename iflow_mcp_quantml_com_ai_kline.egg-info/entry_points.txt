@@ -1,0 +1,2 @@
+[console_scripts]
+ai-kline = ai_kline_server:main

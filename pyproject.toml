@@ -1,15 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "ai-kline"
+name = "iflow-mcp_quantml-com-ai-kline"
 version = "0.1.0"
 description = "A股技术分析与AI预测工具"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "python-dotenv",
     "pandas",
     "numpy",
     "matplotlib",
     "akshare",
-    "pandas-ta",
+    "ta>=0.11.0",
     "scikit-learn",
     "tables",  # 用于HDF5
     "pyarrow",  # 用于Parquet
@@ -17,3 +21,12 @@ dependencies = [
     "pyecharts",
     "google-genai"
 ]
+
+[tool.setuptools]
+py-modules = ["ai_kline_server", "main", "web_app", "example"]
+
+[tool.setuptools.packages.find]
+include = ["modules*", "templates*", "static*"]
+
+[project.scripts]
+ai-kline = "ai_kline_server:main"

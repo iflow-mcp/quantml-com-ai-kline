@@ -129,6 +129,9 @@ def pattern_run(symbol: str, period: str = '1年', save_path: str = './output') 
 
     return analysis_result 
 
+def main():
+    """Main entry point for the MCP server."""
+    mcp.run(transport='stdio')
+
 if __name__ == "__main__":
-    # mcp.run(transport='stdio')
-    mcp.run(transport='streamable-http')
+    main()
